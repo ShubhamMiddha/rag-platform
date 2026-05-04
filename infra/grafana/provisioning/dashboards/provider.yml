@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+#  Grafana – Dashboard provider config
+#  Located at: infra/grafana/provisioning/dashboards/provider.yml
+# ─────────────────────────────────────────────────────────────
+
+apiVersion: 1
+
+providers:
+  - name: "RAG Platform"
+    orgId: 1
+    folder: "RAG Platform"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards

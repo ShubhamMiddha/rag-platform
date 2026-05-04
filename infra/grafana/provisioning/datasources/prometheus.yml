@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────────────────────
+#  Grafana – Auto-provision Prometheus datasource
+#  Located at: infra/grafana/provisioning/datasources/prometheus.yml
+#  Grafana reads this on startup; no manual UI setup needed.
+# ─────────────────────────────────────────────────────────────
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false

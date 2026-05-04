@@ -1,0 +1,36 @@
+# infra/prometheus/prometheus.yml
+# ──────────────────────────────────────────────────────────────────────
+#  Prometheus scrape configuration for the RAG Platform.
+#  Prometheus runs inside Docker on rag-net.
+#  The RAG agent runs on the HOST machine (python3 agent/agent.py --serve).
+# ──────────────────────────────────────────────────────────────────────
+
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # ── Prometheus scrapes itself ──────────────────────────────────────
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # ── RAG Agent – runs on the host machine ──────────────────────────
+  # Scrapes FastAPI /metrics endpoint on port 8000.
+  # host.docker.internal resolves to the Mac host from inside Docker.
+  - job_name: rag-app
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+    metrics_path: /metrics
+
+  # ── Prometheus Pushgateway ─────────────────────────────────────────
+  # Receives metrics pushed by short-lived CLI jobs (ingest.py).
+  # pushgateway runs as a Docker service on rag-net so we use its
+  # container name directly — no host.docker.internal needed.
+  # honor_labels: true preserves the 'job' label set by the pusher
+  # (ingest.py sets job="rag_ingestor") instead of overwriting it.
+  - job_name: pushgateway
+    static_configs:
+      - targets: ['pushgateway:9091']
+    honor_labels: true
